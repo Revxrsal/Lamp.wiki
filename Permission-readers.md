@@ -23,7 +23,7 @@ public enum UserPermissionReader implements PermissionReader {
     INSTANCE;
 
     @Override public @Nullable CommandPermission getPermission(@NotNull ExecutableCommand command) {
-        AccessibleByUser user= command.getAnnotation(AccessibleByUser.class);
+        AccessibleByUser user = command.getAnnotation(AccessibleByUser.class);
         if (user == null) { 
             // command does not have @AccessibleByUser
             return null;
