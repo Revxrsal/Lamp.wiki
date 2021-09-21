@@ -51,4 +51,4 @@ java.lang.ArithmeticException: / by zero
 	at our.commands.TestCLI.alwaysError(TestCLI.java:20)
 ```
 
-The error is relatively clean and straightforward, and at the same time, does not contain long but unhelpful error paths. However, it is possible to disable this feature by using `CommandHandler#disableStackTraceSanitizing()`.
+The error is relatively clean and straightforward, and at the same time, does not contain long but unhelpful error paths. However, it could inadvertently strip otherwise important traces if you tend to use MethodHandles in your own command logic or such, and in that case it is possible to disable this feature by using `CommandHandler#disableStackTraceSanitizing()`.
