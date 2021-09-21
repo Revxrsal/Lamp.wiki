@@ -8,7 +8,7 @@ For the sake of simplicity, there are built-in exceptions that can be used to tr
 
 **It is important to keep in mind that conditions are run on every command execution. Therefore, most conditions may need to check for custom annotations if they do not want all commands to require a certain condition.**
 
-## Examples
+# Example
 We may want to create a command that can only be executed once in a lifetime. 
 
 Let's create our custom `@ExecuteOnceInLifetime` annotation.
