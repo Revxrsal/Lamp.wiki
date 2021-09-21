@@ -1,4 +1,3 @@
-# Auto-Completer
 Lamp provides a built-in API for auto-completions and suggestions. These can be helpful for the end-user as it gives a list of recommended or accepted values, or auto-complete long values, hence reducing the time and effort for the command user, as well as the error chance.
 
 # Usage
