@@ -1,4 +1,4 @@
-Lamp provides a built-in API for auto-completions and suggestions. These can be helpful for the end-user as it gives a list of recommended or accepted values, or auto-complete long strings, hence reducing the time and effort for the command user, as well as the error chance.
+Lamp provides a built-in API for auto-completions and suggestions. These can be helpful for the end-user as it gives a list of recommended or accepted values, or auto-complete long strings, hence reducing the time and effort for the command user, as well as the chance of error.
 
 # Usage
 The full auto-completer functionality can be accessed through [AutoCompleter](https://github.com/Revxrsal/Lamp/blob/master/common/src/main/java/revxrsal/commands/autocomplete/AutoCompleter.java) class, which is accessible from **CommandHandler#getAutoCompleter()**.
