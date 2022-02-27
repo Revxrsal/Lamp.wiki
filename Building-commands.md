@@ -2,6 +2,7 @@
 This page outlines the core feature of Lamp, how to build and compose commands. Other features, such as [auto-completions](https://github.com/Revxrsal/Lamp/wiki/Auto-Completer), [conditions](https://github.com/Revxrsal/Lamp/wiki/Command-conditions) and resolvers have their own dedicated wiki pages, and will not be mentioned here.
 
 # Background
+(This section contains very useful information to help you understand the paradigm of Lamp commands, though you may skip it.)
 
 ## Command actors (senders)
 - Command actors represent the individual responsible for executing a command. This can be a CLI, a player, [a platform-supported one, such as org.bukkit.Player, or a custom sender type](https://github.com/Revxrsal/Lamp/blob/master/common/src/main/java/revxrsal/commands/process/SenderResolver.java).
