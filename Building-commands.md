@@ -2,7 +2,6 @@
 This page outlines the core feature of Lamp, how to build and compose commands. Other features, such as [auto-completions](https://github.com/Revxrsal/Lamp/wiki/Auto-Completer), [conditions](https://github.com/Revxrsal/Lamp/wiki/Command-conditions) and resolvers have their own dedicated wiki pages, and will not be mentioned here.
 
 # Background
-(This section contains very useful information to help you understand the paradigm of Lamp commands, though you may skip it.)
 
 ## Command actors (senders)
 - Command actors represent the individual responsible for executing a command. This can be a CLI, a player, [a platform-supported one, such as org.bukkit.Player, or a custom sender type](https://github.com/Revxrsal/Lamp/blob/master/common/src/main/java/revxrsal/commands/process/SenderResolver.java).
@@ -27,3 +26,20 @@ Commands in Lamp are identified by [**paths**](https://github.com/Revxrsal/Lamp/
 
 # Examples
 The following will contain examples on building simple commands.
+
+*Any pre-registering is included in each command, where the command handler is a `ConsoleCommandHandler` and is represented by the variable `handler`. Although, all command handler implementations should work similarly.*
+
+### A simple echo command
+```java
+@Command({"ping", "echo"})  
+public void echo(CommandActor actor, @Default("") String message) {  
+    actor.reply(message);  
+}
+```
+
+```
+> echo Hello!
+Hello!
+> ping
+(empty message)
+```
