@@ -1,0 +1,28 @@
+
+This page outlines the core feature of Lamp, how to build and compose commands. Other features, such as [auto-completions](https://github.com/Revxrsal/Lamp/wiki/Auto-Completer), [conditions](https://github.com/Revxrsal/Lamp/wiki/Command-conditions) and resolvers have their own dedicated wiki pages, and will not be mentioned here.
+
+# Background
+
+## Command actors (senders)
+- Command actors represent the individual responsible for executing a command. This can be a CLI, a player, [a platform-supported one, such as org.bukkit.Player, or a custom sender type](https://github.com/Revxrsal/Lamp/blob/master/common/src/main/java/revxrsal/commands/process/SenderResolver.java).
+- In cases of non-subclasses of **CommandActor**, the parameter that represents the sender **must** come first in the command! Otherwise, it will be interpreted as a non-sender, and will look for another resolver
+- When the first parameter in the command should not be inferred as the sender, it can be annotated with `@NotSender`.
+
+## Registering commands
+Commands are registered by class instances. A class may contain one or more command, and each is represented by a method.
+- The command method has to be annotated with `@Command`, `@Subcommand` or `@Default` to be considered a command method, otherwise it is dismissed.
+- Commands must have a known parent at compile-time, through the `@Command` annotation, whether on the class or the method. In cases where the parent is only known at runtime, use [orphan commands](https://github.com/Revxrsal/Lamp/wiki/Orphan-commands).
+- To register commands, use the generic `commandHandler.register(Object...)` method.
+- In cases of inner or nested classes, the parent classes are respected and checked for annotations.
+
+## Command paths
+Commands in Lamp are identified by [**paths**](https://github.com/Revxrsal/Lamp/blob/master/common/src/main/java/revxrsal/commands/core/CommandPath.java), which are very similar to the concept of file paths on your computer.
+
+- Subcommands *must* have a parent, either through `@Command` annotation on the containing class or method, or the [orphan commands API](https://github.com/Revxrsal/Lamp/wiki/Orphan-commands) which allows supplying a parent at runtime.
+- `@Command` annotations can be placed on classes and methods. In cases of inner or nested classes, the parent classes are respected and checked for annotations as well.
+- `@Command` and `@Subcommand` accept spaces, which represent nested paths. For example, `@Command("foo bar")` will be a `foo` command, which has a `bar` subcommand. It is effectively the same as `@Command("foo") @Subcommand("bar")`
+- Every command (and category) has a **unique** path, and can be retrieved from the CommandHandler using `commandHandler.getCommand(CommandPath)` and `commandHandler.getCategory(CommandPath)`.
+- [`CommandPath`](https://github.com/Revxrsal/Lamp/blob/master/common/src/main/java/revxrsal/commands/core/CommandPath.java) is the official representation of command paths. The path of `foo bar` is equivalent to `CommandPath.get("foo", "bar")`.
+
+# Examples
+The following will contain examples on building simple commands.
