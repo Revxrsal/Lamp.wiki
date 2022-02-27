@@ -18,7 +18,7 @@ However, Orphans.path() also accepts strings that are not known at compile-time,
 
 # Example
 ```java
- public class Foo {
+ public class Foo implements OrphanCommand {
 
      @Subcommand("bar")
      public void bar(CommandActor actor) {
