@@ -29,7 +29,8 @@ The following will contain examples on building simple commands.
 
 *Any pre-registering is included in each command, where the command handler is a `ConsoleCommandHandler` and is represented by the variable `handler`. Although, all command handler implementations should work similarly.*
 
-### A simple echo command
+## Echo command
+A command that returns the text inputted to it.
 ```java
 @Command({"ping", "echo"})  
 public void echo(CommandActor actor, @Default("") String message) {  
@@ -37,9 +38,47 @@ public void echo(CommandActor actor, @Default("") String message) {
 }
 ```
 
+**A simpler implementation**
+```java
+handler.registerResponseHandler(String.class, (response, actor, command) -> actor.reply(response));
 ```
-> echo Hello!
-Hello!
+Any `String` returned from methods will automatically be sent to the actor.
+```java
+@Command({"ping", "echo"})  
+public String echo(@Default("") String message) {  
+    return message;  
+}
+```
+
+```diff
+> echo Hello world!
+Hello world!
 > ping
 (empty message)
+```
+
+## Read file command
+A command that reads the content of a file.
+
+We will use `java.nio.Path` to read files.
+```java
+handler.registerValueResolver(Path.class, context -> Paths.get(context.popForParameter()));
+```
+---
+```java
+@Command("read")  
+public void readFile(CommandActor actor, Path file) throws IOException {  
+    if (!Files.exists(file))  
+        throw new CommandErrorException("No such file: " + file);  
+  Files.readAllLines(file).forEach(actor::reply);  
+}
+```
+Executes:
+```diff
+> read
+You must specify a value for the file!
+> read not-exists.txt
+No such file: not-exists.txt
+> read test.yml
+Hello, Lamp!
 ```
