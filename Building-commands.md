@@ -1,4 +1,5 @@
 
+
 This page outlines the core feature of Lamp, how to build and compose commands. Other features, such as [auto-completions](https://github.com/Revxrsal/Lamp/wiki/Auto-Completer), [conditions](https://github.com/Revxrsal/Lamp/wiki/Command-conditions) and resolvers have their own dedicated wiki pages, and will not be mentioned here.
 
 # Background
@@ -56,7 +57,7 @@ Hello world!
 > ping
 (empty message)
 ```
-
+---
 ## Read file command
 A command that reads the content of a file.
 
@@ -79,6 +80,70 @@ Executes:
 You must specify a value for the file!
 > read not-exists.txt
 No such file: not-exists.txt
-> read test.yml
+> read example.yml
 Hello, Lamp!
+```
+
+---
+## Zip file commands
+
+1. A command for zipping the current directory 
+```java
+handler.registerValueResolver(File.class, context -> new File(context.popForParameter()));
+```
+
+```java
+public enum Compression {  
+    GZIP,  
+    ZLIB  
+}
+
+@Command("zip pack")
+public void zipFile(
+        CommandActor actor,
+        @Flag("output") @Optional File output,
+        @Flag("compression") @Default("GZIP") Compression compression
+) throws IOException {
+    if (output == null) { // output was not specified
+        File runningDirectory = new File("dummy").getParentFile();
+        output = new File(runningDirectory, runningDirectory.getName() + ".zip");
+    }
+    if (output.exists())
+        throw new CommandErrorException("A file with name '" + output.getName() + "' already exists!");
+    output.createNewFile();
+    File directory = output.getParentFile();
+    // create ZIP here...
+}
+```
+
+Execution:
+```diff
+> zip pack
+(creates a zip with the dir name and GZIP)
+> zip pack -output foo.zip
+(zips with GZIP)
+> zip pack -output foo.zip -compression zlib
+(zips with zlib)
+```
+
+2. A command for unzipping files
+```java
+@Command("zip unpack")  
+public void zipFile(  
+  CommandActor actor,  
+  File zipFile,  
+  @Flag("compression") @Default("GZIP") Compression compression  
+) {  
+    if (!zipFile.exists())  
+        throw new CommandErrorException("No such file: " + zipFile.getName());  
+  // unpack ZIP here...  
+}
+```
+
+Executes:
+```diff
+> zip unpack file.zip
+(unzips with GZIP)
+> zip unpack file.zip -compression zlib
+(unzips with zlib)
 ```
