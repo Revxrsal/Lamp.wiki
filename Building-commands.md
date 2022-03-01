@@ -1,6 +1,10 @@
-
-
 This page outlines the core feature of Lamp, how to build and compose commands. Other features, such as [auto-completions](https://github.com/Revxrsal/Lamp/wiki/Auto-Completer), [conditions](https://github.com/Revxrsal/Lamp/wiki/Command-conditions) and resolvers have their own dedicated wiki pages, and will not be mentioned here.
+
+Command examples:
+- [Echo command](#echo-command)
+- [Read file command](#read-file-command)
+- [Zip file commands](#zip-file-commands)
+- [Format JSON command](#format-json-command)
 
 # Background
 
@@ -129,7 +133,7 @@ Execution:
 2. A command for unzipping files
 ```java
 @Command("zip unpack")  
-public void zipFile(  
+public void unzipFile(  
   CommandActor actor,  
   File zipFile,  
   @Flag("compression") @Default("GZIP") Compression compression  
@@ -146,4 +150,43 @@ Executes:
 (unzips with GZIP)
 > zip unpack file.zip -compression zlib
 (unzips with zlib)
+```
+
+---
+## Format JSON command
+```java
+handler.setSwitchPrefix("--");
+handler.registerResponseHandler(String.class, (response, actor, command) -> actor.reply(response));
+```
+---
+```java
+@Command("formatjson")  
+public String formatJSON(  
+        String json,  
+  @Switch("pretty-printing") boolean prettyPrinting,  
+  @Switch("disable-html-escaping") boolean disableHtmlEscaping  
+) {  
+    GsonBuilder builder = new GsonBuilder();  
+  
+ if (prettyPrinting)  
+        builder.setPrettyPrinting();  
+ if (disableHtmlEscaping)  
+        builder.disableHtmlEscaping();  
+  
+  Gson gson = builder.create();  
+  JsonElement element = JsonParser.parseString(json);  
+ return gson.toJson(element);  
+}
+```
+
+Execution:
+```diff
+> formatjson [1,2,3]
+[1,2,3]
+> formatjson [1,2,3] --pretty-printing
+[
+  1,
+  2,
+  3
+]
 ```
