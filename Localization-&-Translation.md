@@ -1,5 +1,7 @@
 In an attempt to make Lamp accessible to as much audience as possible, a simple and powerful localization API was integrated into the framework to make it easy to share and access languages and translations.
 
+The localization API can be mainly accessed in the [Translator](https://github.com/Revxrsal/Lamp/tree/master/common/src/main/java/revxrsal/commands/locales/Translator.java) interface.
+
 This page will outline the API, how to include different languages, and how to create other sources for translation.
 
 ## Overview
@@ -91,7 +93,8 @@ commandHandler.getTranslator().add(new JsonLocaleReader("en_US.json", Locales.EN
 
 ```json
 {
-   "missing-argument": "No value specified for {0}."
+   "missing-argument": "No value specified for {0}.",
+   ...
 }
 ```
 
