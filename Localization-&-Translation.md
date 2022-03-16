@@ -94,7 +94,7 @@ commandHandler.getTranslator().add(new JsonLocaleReader("en_US.json", Locales.EN
 ```json
 {
    "missing-argument": "No value specified for {0}.",
-   ...
+   "...": "..."
 }
 ```
 
