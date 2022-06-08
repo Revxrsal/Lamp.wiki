@@ -6,8 +6,8 @@ Exceptions can be a nasty part of programming but could also be rather handy. La
    -  [BungeeExceptionAdapter](https://github.com/Revxrsal/Lamp/blob/master/bungee/src/main/java/revxrsal/commands/bungee/exception/BungeeExceptionAdapter.java)
    -  [SpongeExceptionAdapter](https://github.com/Revxrsal/Lamp/blob/master/sponge/src/main/java/revxrsal/commands/sponge/exception/SpongeExceptionAdapter.java)
    - ...
-
-[CommandExceptionHandler](https://github.com/Revxrsal/Lamp/blob/master/common/src/main/java/revxrsal/commands/exception/CommandExceptionHandler.java)s must be registered with `CommandHandler#setExceptionHandler(CommandExceptionHandler)`.
+- [SelfHandlingException](https://github.com/Revxrsal/Lamp/blob/master/common/src/main/java/revxrsal/commands/exception/SelfHandlingException.java) for exceptions that wish to handle themselves
+- [CommandExceptionHandler](https://github.com/Revxrsal/Lamp/blob/master/common/src/main/java/revxrsal/commands/exception/CommandExceptionHandler.java)s must be registered with `CommandHandler#setExceptionHandler(CommandExceptionHandler)`.
 
 In most cases, you may not need more than extending your platform-specific exception adapter and overriding methods with more dynamic messages, however you also have the ability to control the full command handling process by implementing the bare-boned [CommandExceptionHandler](https://github.com/Revxrsal/Lamp/blob/master/common/src/main/java/revxrsal/commands/exception/CommandExceptionHandler.java).
 
