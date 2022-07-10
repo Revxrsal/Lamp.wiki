@@ -104,13 +104,13 @@ Then, we register a SuggestionProviderFactory (as a lambda) using `registerSugge
 handler.getAutoCompleter().registerSuggestionFactory(parameter -> {
      if (parameter.hasAnnotation(WithPermission.class)) {
        String permission = parameter.getAnnotation(WithPermission.class).value();
-       return (args, sender, command) -> {
+       return (args, sender, command) -> { // Create a SuggestionProvider here
          List<String> players = new ArrayList<>();
          for (Player player : Bukkit.getOnlinePlayers()) {
           if (player.hasPermission(permission))
             players.add(player.getName());
          }
-        return players;
+         return players;
        };
      }
      return null; // Parameter does not have @WithPermission, ignore it.
