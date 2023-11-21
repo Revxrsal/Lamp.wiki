@@ -1,5 +1,10 @@
 # Cookbook (WIP)
-- 
+1. Introduction
+2. Setting up
+3. Creating the plugin
+4. Creating a `/hello` command
+5. Creating a simple `/ban` command
+6. Making our `/ban` command more robust
 
 # References
 
