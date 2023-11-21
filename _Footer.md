@@ -1,0 +1,1 @@
+:wave: If you're having trouble, need support, or just feel like chatting, feel free to hop by our [Discord](https://discord.gg/pEGGF785zp) server!
