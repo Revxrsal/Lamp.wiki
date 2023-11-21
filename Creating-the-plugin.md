@@ -2,11 +2,23 @@
 
 After getting all our dependencies set up, we will now start coding.
 
+
+
 ![The java directory](https://i.imgur.com/pSgoYZ2.png)
+
+
 Create a package. We will use `org.example.sunbans`. See Java specs for information on package naming.
+
+
 ![Create a package](https://i.imgur.com/Txpf0Ph.png)
+
+
 Create a class in that package with your plugin name. We will name it `SunBans`
+
+
 ![SunBans class](https://i.imgur.com/UxE4V2C.png)
+
+
 
 Our class must extend `org.bukkit.plugin.JavaPlugin`, and it should override `onEnable()` and `onDisable()`.
 We also will make our class `final`, as it should not be extended by accident.
@@ -42,4 +54,7 @@ We're all set up! In the next tutorial, we will create a basic `/hello` command 
 everything works as expected.
 
 This is how your project should look
+
+
 ![Final project structure](https://i.imgur.com/BJUq3nH.png)
+
