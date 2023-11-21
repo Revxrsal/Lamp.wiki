@@ -24,3 +24,5 @@ We will be building the following commands:
         - `jail`
         - `nausea`
         - `blindness`
+
+So, what are you waiting for? Head for the next tutorial to get started.
