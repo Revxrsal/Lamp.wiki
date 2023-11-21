@@ -8,7 +8,11 @@ We will use the following:
 
 ## Setting up
 First, we will create a new project in IntelliJ IDEA.
+
+
 ![Project creation dialog](https://i.imgur.com/Y5mRBPy.png)
+
+
 1. Pick a name. We will go with `sun-bans` for this project (Sun because Lamp!)
     - Make sure you choose "Java", "Gradle", "JDK 17" and "Groovy".
     - You can optionally choose to create a Git repository
@@ -17,7 +21,11 @@ First, we will create a new project in IntelliJ IDEA.
 
 ### Setting up Gradle
 1. Head straight to `build.gradle`
+
+
 ![Project structure](https://i.imgur.com/cobu2bM.png)
+
+
 2. We want to add the JitPack repository, as well as Spigot repositories.
 Add the following to your `build.gradle`:
 ```groovy
