@@ -3,7 +3,7 @@
 Welcome to Lamp! This tutorial aims to demonstrate the core concepts in the Lamp framework, from creating basic commands
 to building our own annotations with their functionality.
 
-To do this, we will create a punishment plugin for Bukkit. Because this tutorial is focused on showcasing Lamp, we will
+To do this, we will create a punishment plugin for Bukkit. Because this tutorial focuses on showcasing Lamp, we will
 not go into the hairy details of anything outside the scope of Lamp (such as the database system, actual punishments,
 etc.).
 
