@@ -35,3 +35,45 @@ public String hello() {
     return "Hello, world!";  
 }
 ```
+
+# Built-in response handlers wrappers
+### `Optional<T>`
+Where `T` is an object with a ResponseHandler. This will handle the response if the Optional is present. 
+
+Example:
+```java
+@Command("hello")  
+public Optional<String> hello() {  
+    return Optional.empty(); // nothing will be sent  
+}
+```
+
+```java
+@Command("hello")  
+public Optional<String> hello() {  
+    return Optional.of("Hello there!"); // Will send "Hello there!"
+}
+```
+
+### `Supplier<T>`
+Where `T` is an object with a ResponseHandler. This will handle the response of `Supplier#get()`. 
+
+Example:
+```java
+@Command("hello")  
+public Supplier<String> hello() {  
+    return () -> "Hello there!"; // Will send "Hello there!"
+}
+```
+
+### `CompletionStage<T>`, `CompletableFuture<T>`, ...
+Where `T` is an object with a ResponseHandler. This will handle the response once the CompletableFuture has resolved its value.
+
+Example:
+```java
+@Command("hello")  
+public CompletableFuture<String> hello() {  
+    return CompletableFuture.supplyAsync(() -> "Hello there!"); // Will send "Hello there!" after the future resolves
+}
+```
+
